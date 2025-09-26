@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: qlsv-app
+    ports:
+      - "3000:3000"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/quanlysinhvien
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_JPA_SHOW_SQL: "true"
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQL8Dialect
+      SERVER_PORT: 3000
+      JWT_SIGNERKEY: ee5kIdSsEL23oJxC0e2hKJZTves4AYoXFRiEwX1q7/VGT+2XDHPeM+X9dKRllgP8
